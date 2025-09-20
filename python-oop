@@ -1,0 +1,49 @@
+# Parent class
+class Device:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def device_info(self):
+        return f"{self.brand} {self.model}"
+
+# Child class (inherits from Device)
+class Smartphone(Device):
+    def __init__(self, brand, model, os, storage):
+        super().__init__(brand, model)
+        self.os = os
+        self.storage = storage
+
+    def call(self, number):
+        print(f"📞 Calling {number} from {self.device_info()}...")
+
+    def install_app(self, app_name):
+        print(f"📲 Installing {app_name} on {self.device_info()}")
+
+# Example usage
+phone1 = Smartphone("Samsung", "Galaxy S24", "Android", "256GB")
+phone2 = Smartphone("Apple", "iPhone 15", "iOS", "512GB")
+
+phone1.call("123-456-789")
+phone2.install_app("WhatsApp") class Vehicle:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement this method")
+
+class Car(Vehicle):
+    def move(self):
+        print("🚗 Driving on the road")
+
+class Plane(Vehicle):
+    def move(self):
+        print("✈️ Flying in the sky")
+
+class Boat(Vehicle):
+    def move(self):
+        print("⛵ Sailing on water")
+
+# Demonstrate polymorphism
+vehicles = [Car(), Plane(), Boat()]
+
+for v in vehicles:
+    v.move()
+
